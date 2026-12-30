@@ -1,0 +1,45 @@
+\documentclass{article}
+\begin{document}
+\section*{lha2hdf}
+On Apple Silicon Macs, open \verb|lha2hdf.app|; Python is not needed.
+Select an LHA file and click Convert. The app is not notarized by Apple.
+On x86-64 Linux, run \verb|lha2hdf-linux-x86_64| in a graphical desktop.
+The Linux build targets glibc 2.36 or newer.
+On x86-64 Windows, run \verb|lha2hdf-windows-x86_64.exe|; a console
+window also opens. The Windows executable is unsigned.
+
+To build on Windows or Linux, install Python 3.11+ with Tkinter and
+PyInstaller, place the builder beside the standalone script, and run:
+\begin{verbatim}
+python -m pip install pyinstaller
+python build_lha_to_hdf.py
+\end{verbatim}
+Distribute the resulting app in \verb|dist| with the source script and its
+bundled license notices. Build separately on each target system.
+
+The standalone script requires Python 3.11 or newer with Tkinter on macOS,
+Windows, or Linux. To open the graphical interface, run:
+\begin{verbatim}
+python3 lha_to_hdf_standalone.py --gui
+\end{verbatim}
+On Windows, use \verb|py| instead of \verb|python3|. Select an LHA file and
+click Convert. The window shows any suggested AmigaDOS commands.
+
+To convert directly from a terminal:
+\begin{verbatim}
+python3 lha_to_hdf_standalone.py "/path/to/game.lha"
+\end{verbatim}
+The output defaults to beside the archive. You can edit its path and confirm
+replacement if it already exists.
+Use \verb|--help| for output and size options. The HDF is a data disk:
+boot a separate Amiga OS to run its contents. After conversion, the script
+suggests commands for detected Amiga executables; consult the archive's
+instructions if no executable is detected or several are listed.
+
+The script bundles open-source libraries. To extract their sources and
+license notices, run:
+\begin{verbatim}
+python3 lha_to_hdf_standalone.py --extract-sources sources
+\end{verbatim}
+The combined distribution is GPL-3.0-or-later.
+\end{document}
